@@ -1,0 +1,11 @@
+﻿.env
+.env.local
+.env.*.local
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+venv/
+.streamlit/
+*.egg-info/
+data/graph.html

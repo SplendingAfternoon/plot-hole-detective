@@ -1,0 +1,7 @@
+tavily-python
+requests
+streamlit
+pyvis
+networkx
+prometheux_chain
+python-dotenv
