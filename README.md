@@ -1,68 +1,41 @@
-# Plot Hole Detective
+# 🕵️‍♂️ Plot Hole Detective
 
-Multi-agent Ergenverse canon auditor for the Multiagents Hackathon.
+> A multi-agent knowledge auditor built for the Multiagents Hackathon.
 
-**Stack:** Tavily (Archivist) → Senso (CanonKeeper) → Prometheux (Detective)
+Plot Hole Detective is an AI-powered investigatory tool designed to audit massive, complex fictional universes (specifically the "Ergenverse") for canon contradictions, timeline paradoxes, and plot holes. It parses vast amounts of lore and uses logical ontology to highlight inconsistencies across different books.
 
-## What is Streamlit?
+## 🧠 Architecture
 
-**Streamlit** turns a Python script into a **local web demo** in your browser.
+The system utilizes a specialized, three-agent pipeline to process and evaluate lore:
 
-```powershell
-streamlit run app.py   # → http://localhost:8501
-```
+- 🔍 **Archivist (Tavily):** Searches the web and retrieves raw source material.
+- 📚 **CanonKeeper (Senso):** Grounds queries against a strict knowledge base to prevent hallucinations.
+- 🕵️ **Detective (Prometheux):** Uses executable Vadalog rules to reason about contradictions, such as naming splits, order clashes, and protagonist handoffs.
 
-**Record mode** (default ON) loads `data/demo_cache.json` — safe for video. Uncheck for live Tavily + Senso + Prometheux.
+## ✨ Features
 
-Features: agent pipeline stepper, verdict banner, query routing (⭐ highlights relevant panel), conspiracy board.
+- **Agent Pipeline Stepper:** Watch the agents hand off context in real-time.
+- **Conspiracy Board UI:** Visualize the tangled timeline and character relationships.
+- **Query Routing:** Automatically highlights the relevant knowledge panel for your paradox query.
+- **Record Mode:** Cache results locally for stable demo presentations.
 
-## Setup
+## 🚀 Quick Start
 
-Copy `.env.example` to `.env` and add your own API keys (never commit `.env`):
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone https://github.com/SplendidAfternoon/plot-hole-detective.git
+   cd plot-hole-detective
+   pip install -r requirements.txt
+   ```
 
-```powershell
-copy .env.example .env
-```
+2. Copy the example environment variables and add your API keys (Tavily, Senso, Prometheux):
+   ```bash
+   cp .env.example .env
+   ```
 
-Required keys: `SENSO_API_KEY`, `TAVILY_API_KEY`, `PMTX_TOKEN`. See `.env.example` for Prometheux project settings.
-
-## Quick start
-
-```powershell
-cd C:\Users\katak\Projects\plot-hole-detective
-pip install -r requirements.txt
-python scripts/verify_setup.py
-streamlit run app.py
-```
-
-## Prometheux
-
-- **Project ID:** `261e793f6cb`
-- **Concepts:** `naming_conflict`, `order_conflict`, `cross_source_conflict`, `causal_chain`
-- **CSV:** `ergenverse_entities.csv` on Prometheux cloud disk (`disk/`) — connected via UI
-- Detective calls `run_concept` then `fetch_results` for persisted cloud rows; local CSV is fallback only
-
-## Demo video
-
-See **`docs/VIDEO_SCRIPT.md`** for a 2-minute Devpost narration + checklist.
-
-```powershell
-python scripts/rehearse_demo.py
-streamlit run app.py
-```
-
-1. Run `python scripts/prep_prometheux_demo.py` — refresh Prometheux concept tables
-2. Present **Prometheux dashboard** first (`docs/PROMETHEUX_DASHBOARD.md`)
-3. Optionally open Streamlit for Tavily → Senso → Prometheux pipeline
-
-## Agents
-
-| Agent | Sponsor | Role |
-|-------|---------|------|
-| Archivist | Tavily | Search + extract Er Gen sources |
-| CanonKeeper | Senso | Grounded KB query |
-| Detective | Prometheux | Ontology contradiction reasoning |
-
-## Hackathon pitch (30s)
-
-> 耳根 built one universe across six novels. Step 4 has three different names; publication order ≠ timeline order. Prometheux runs executable Vadalog rules on structured canon — naming splits, order clashes, and protagonist handoffs with auditable rows.
+3. Run the setup verification and launch the Streamlit frontend:
+   ```bash
+   python scripts/verify_setup.py
+   streamlit run app.py
+   ```
+   *The app will be available locally at `http://localhost:8501`*
