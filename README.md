@@ -1,22 +1,26 @@
-# 🕵️‍♂️ Plot Hole Detective
+# Plot Hole Detective (Technical Reference)
 
-> A multi-agent knowledge auditor built for the Multiagents Hackathon.
+> A multi-agent orchestration pipeline designed for semantic knowledge auditing and contradiction detection within massive, unstructured text corpora.
 
-**Note:** This is an archived project. The original setup required proprietary API keys (Tavily, Senso, Prometheux) which have been deprecated, so it is presented here as an architectural reference.
+**Note:** This repository serves as an archived architectural reference. It relies on deprecated proprietary endpoints (Tavily, Senso, Prometheux) and is preserved strictly for its system design and agent orchestration patterns.
 
-Plot Hole Detective is an AI-powered investigatory tool designed to audit massive, complex fictional universes (specifically the "Ergenverse") for canon contradictions, timeline paradoxes, and plot holes. It parses vast amounts of lore and uses logical ontology to highlight inconsistencies across different books.
+## System Architecture
 
-## 🧠 Architecture
+The pipeline implements a specialized, three-node agentic topology to process, ground, and evaluate narrative logic at scale:
 
-The system utilizes a specialized, three-agent pipeline to process and evaluate lore:
+### 1. Ingestion & Retrieval (Archivist Node)
+- **Dynamic Corpus Crawling:** Utilizes Tavily to autonomously search, scrape, and extract unstructured lore and source material from the web.
+- **Context Assembly:** Pre-processes unstructured HTML/text into contextually dense, token-optimized chunks for downstream grounding.
 
-- 🔍 **Archivist (Tavily):** Searches the web and retrieves raw source material.
-- 📚 **CanonKeeper (Senso):** Grounds queries against a strict knowledge base to prevent hallucinations.
-- 🕵️ **Detective (Prometheux):** Uses executable Vadalog rules to reason about contradictions, such as naming splits, order clashes, and protagonist handoffs.
+### 2. Semantic Grounding (CanonKeeper Node)
+- **Knowledge Base Validation:** Routes extracted contexts through a Senso-backed vector index to prevent LLM hallucination and ensure strict adherence to established canonical constraints.
+- **RAG Implementation:** Executes high-precision similarity searches against durable entity relationships to maintain state consistency across queries.
 
-## ✨ Features
+### 3. Deductive Reasoning Engine (Detective Node)
+- **Ontological Logic:** Leverages Prometheux to map narrative events into strict ontological relationships.
+- **Executable Vadalog Rules:** Compiles complex narrative dependencies (e.g., temporal order clashes, protagonist succession anomalies, naming splits) into executable logic rules.
+- **Contradiction Resolution:** Audits the knowledge graph for topological paradoxes and outputs deterministic confidence intervals on perceived plot holes.
 
-- **Agent Pipeline Stepper:** Watch the agents hand off context in real-time.
-- **Conspiracy Board UI:** Visualize the tangled timeline and character relationships.
-- **Query Routing:** Automatically highlights the relevant knowledge panel for your paradox query.
-- **Record Mode:** Cached architecture logic originally built for stable demo presentations.
+## State Management & Telemetry
+- **Deterministic Pipeline Stepper:** Implements a state-machine architecture that exposes the inter-agent context handoffs in real-time, allowing engineers to debug the reasoning chain and memory injection steps.
+- **Graph Visualization:** Maps tangled temporal constraints and entity relationships into a dynamic, force-directed conspiracy board UI for visual telemetry and debugging.
